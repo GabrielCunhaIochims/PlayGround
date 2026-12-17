@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
-/usr/bin/time -p node "${RUNTIME_DIR:?}/scripts/default-capture.mjs"
+
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+: "${CAPTURE_URL:?CAPTURE_URL must be the exact preview URL}"
+: "${CAPTURE_DIR:?CAPTURE_DIR must be the evidence directory}"
+/usr/bin/time -p mkdir -p "$CAPTURE_DIR"
+/usr/bin/time -p node "$PROJECT_DIR/scripts/capture.mjs"

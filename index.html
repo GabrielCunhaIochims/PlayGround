@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#101510">
   <title>LAST LIGHT — Sobrevivência</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d8f36a'/%3E%3Ctext x='32' y='45' font-size='42' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23182013'%3ELL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main id="game-shell">
-    <canvas id="game" aria-label="Jogo de sobrevivência contra zumbis"></canvas>
+    <canvas id="game" aria-label="Jogo de sobrevivência contra zumbis em 3D"></canvas>
     <div class="scanlines"></div>
+    <div id="crosshair" class="crosshair hidden"><i></i><i></i><i></i><i></i><b></b></div>
     <header class="topbar">
       <div class="brand"><span class="brand-mark">LL</span><div><b>LAST LIGHT</b><small>PROTOCOLO DE CONTENÇÃO</small></div></div>
       <div class="top-readout"><span class="signal-dot"></span> OPERAÇÃO ATIVA <i></i> <span id="map-name">—</span></div>
@@ -23,7 +25,7 @@
       <div class="health-wrap"><div class="health-label"><span>VITALIDADE</span><b id="health-text">100</b></div><div class="health-track"><i id="health-fill"></i></div><div class="armor-track"><i id="armor-fill"></i></div></div>
       <div class="weapon-panel"><div class="weapon-icon" id="weapon-icon">⌁</div><div class="weapon-info"><small id="weapon-type">PISTOLA</small><b id="weapon-name">VIGIL .45</b><div class="ammo"><strong id="ammo">12</strong><span>/</span><span id="reserve">60</span><em id="reload-state"></em></div></div><div class="weapon-slot" id="weapon-slot">01</div></div>
       <div id="hitmarker" class="hitmarker">×</div>
-      <div id="interaction" class="interaction hidden"><kbd>F</kbd><span>INTERAGIR</span></div>
+      <div id="interaction" class="interaction hidden"><kbd>F</kbd><span id="interaction-label">INTERAGIR</span></div>
       <div id="toast" class="toast"></div>
     </section>
     <section id="menu" class="screen">
@@ -36,7 +38,7 @@
         <div class="controls-note"><span>W A S D <i>MOVIMENTO</i></span><span>MOUSE <i>MIRAR / DISPARAR</i></span><span>SHIFT <i>CORRER</i></span><span>R <i>RECARREGAR</i></span></div>
       </div>
       <div class="hero-art"><div class="hero-sun"></div><div class="hero-grid"></div><div class="hero-shape shape-a"></div><div class="hero-shape shape-b"></div><div class="hero-shape shape-c"></div><div class="hero-crosshair">+</div><div class="hero-caption">SETOR 04 <span>///</span> ZONA DE QUARENTENA</div></div>
-      <div class="screen-footer"><span>LAST LIGHT <i>—</i> UMA EXPERIÊNCIA DE SOBREVIVÊNCIA</span><span>BUILD 2.06.14 <i>·</i> SINGLE PLAYER</span></div>
+      <div class="screen-footer"><span>LAST LIGHT <i>—</i> UMA EXPERIÊNCIA DE SOBREVIVÊNCIA</span><span>BUILD 3.0 FPS <i>·</i> SINGLE PLAYER</span></div>
     </section>
     <section id="arsenal" class="screen hidden">
       <div class="arsenal-head"><div><p class="eyebrow">CATÁLOGO DE CAMPO // ARMAMENTO</p><h2>ARSENAL <em>DISPONÍVEL</em></h2></div><button id="arsenal-close" class="icon-btn">✕</button></div>
@@ -46,8 +48,7 @@
     <section id="pause-screen" class="screen hidden compact-screen"><p class="eyebrow">OPERAÇÃO SUSPENSA</p><h2>RECUPERE O <em>FOLEGO.</em></h2><p>O perímetro aguarda suas ordens.</p><button id="resume" class="primary-btn">RETOMAR OPERAÇÃO <span>↗</span></button><button id="quit" class="secondary-btn">ABANDONAR SETOR</button></section>
     <section id="game-over" class="screen hidden compact-screen"><p class="eyebrow">SINAL PERDIDO // KIA</p><h2>A NOITE <em>VENCEU.</em></h2><p id="run-summary">Você resistiu até a onda 1.</p><button id="restart" class="primary-btn">TENTAR NOVAMENTE <span>↗</span></button><button id="back-menu" class="secondary-btn">VOLTAR AO MENU</button></section>
     <div id="mobile-controls" class="mobile-controls hidden"><div id="joystick" class="joystick"><div class="joy-knob"></div></div><div class="mobile-actions"><button id="mobile-reload">R</button><button id="mobile-melee">⌁</button><button id="mobile-fire">FIRE</button><button id="mobile-sprint">RUN</button></div></div>
-    <div class="bottom-hint" id="bottom-hint"><span>WASD</span> MOVER <b>·</b> <span>CLICK</span> DISPARAR <b>·</b> <span>SPACE</span> CORPO A CORPO <b>·</b> <span>1–5</span> MELHORIAS</div>
   </main>
-  <script src="game.js"></script>
+  <script type="module" src="game.js"></script>
 </body>
 </html>

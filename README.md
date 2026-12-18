@@ -16,3 +16,15 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/GabrielCunhaIochims).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## NEON VÉSPERA
+
+A top-down action game about memory, neon nights, and an answering machine. Play in a modern desktop browser by opening `index.html` (or serve this folder with `python3 -m http.server 3002`).
+
+- **WASD / arrow keys:** move
+- **Mouse:** aim and fire (hold left mouse button)
+- **Shift:** dash
+- **R:** reload
+- **Esc:** pause
+
+Recover all 20 tapes across 20 locations to uncover Lia's story. Clear the room, then reach the glowing exit at the right side of the map. This is an original homage to fast, neon-soaked top-down action games, with its own characters, setting, maps, and story.

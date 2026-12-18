@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101510">
+  <title>LAST LIGHT — Sobrevivência</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Jogo de sobrevivência contra zumbis"></canvas>
+    <div class="scanlines"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">LL</span><div><b>LAST LIGHT</b><small>PROTOCOLO DE CONTENÇÃO</small></div></div>
+      <div class="top-readout"><span class="signal-dot"></span> OPERAÇÃO ATIVA <i></i> <span id="map-name">—</span></div>
+      <button id="pause-btn" class="icon-btn" aria-label="Pausar">Ⅱ</button>
+    </header>
+    <section id="hud" class="hud hidden">
+      <div class="round-card"><small>ONDA</small><strong id="round">01</strong><span id="enemies-left">0 HOSTIS</span></div>
+      <div class="objective"><span class="objective-icon">✦</span><div><small>OBJETIVO</small><b id="objective-text">Sobreviva à onda</b></div></div>
+      <div class="resources"><div class="resource"><small>CRÉDITOS</small><b id="points">500</b></div><div class="resource"><small>ELIMINAÇÕES</small><b id="kills">0</b></div></div>
+      <div class="health-wrap"><div class="health-label"><span>VITALIDADE</span><b id="health-text">100</b></div><div class="health-track"><i id="health-fill"></i></div><div class="armor-track"><i id="armor-fill"></i></div></div>
+      <div class="weapon-panel"><div class="weapon-icon" id="weapon-icon">⌁</div><div class="weapon-info"><small id="weapon-type">PISTOLA</small><b id="weapon-name">VIGIL .45</b><div class="ammo"><strong id="ammo">12</strong><span>/</span><span id="reserve">60</span><em id="reload-state"></em></div></div><div class="weapon-slot" id="weapon-slot">01</div></div>
+      <div id="hitmarker" class="hitmarker">×</div>
+      <div id="interaction" class="interaction hidden"><kbd>F</kbd><span>INTERAGIR</span></div>
+      <div id="toast" class="toast"></div>
+    </section>
+    <section id="menu" class="screen">
+      <div class="menu-content">
+        <p class="eyebrow"><span></span> RELATÓRIO DE CAMPO // 09.17.26</p>
+        <h1>QUANDO A NOITE<br><em>RESPONDE.</em></h1>
+        <p class="intro">A contenção falhou. Faça cada disparo valer, mantenha as rotas abertas e sobreviva a mais uma onda.</p>
+        <div class="menu-actions"><button id="deploy" class="primary-btn">INICIAR OPERAÇÃO <span>↗</span></button><button id="arsenal-open" class="secondary-btn">ARSENAL <span>15 ARMAS</span></button></div>
+        <div class="map-picker"><small>ÁREA DE OPERAÇÃO</small><div class="map-options"><button class="map-option selected" data-map="substation"><span class="map-thumb substation-thumb"></span><span><b>SUBESTAÇÃO 09</b><i>INDUSTRIAL · NOITE</i></span><b class="map-check">✓</b></button><button class="map-option" data-map="harbor"><span class="map-thumb harbor-thumb"></span><span><b>PORTO FANTASMA</b><i>COSTEIRO · NEBLINA</i></span><b class="map-check">✓</b></button></div></div>
+        <div class="controls-note"><span>W A S D <i>MOVIMENTO</i></span><span>MOUSE <i>MIRAR / DISPARAR</i></span><span>SHIFT <i>CORRER</i></span><span>R <i>RECARREGAR</i></span></div>
+      </div>
+      <div class="hero-art"><div class="hero-sun"></div><div class="hero-grid"></div><div class="hero-shape shape-a"></div><div class="hero-shape shape-b"></div><div class="hero-shape shape-c"></div><div class="hero-crosshair">+</div><div class="hero-caption">SETOR 04 <span>///</span> ZONA DE QUARENTENA</div></div>
+      <div class="screen-footer"><span>LAST LIGHT <i>—</i> UMA EXPERIÊNCIA DE SOBREVIVÊNCIA</span><span>BUILD 2.06.14 <i>·</i> SINGLE PLAYER</span></div>
+    </section>
+    <section id="arsenal" class="screen hidden">
+      <div class="arsenal-head"><div><p class="eyebrow">CATÁLOGO DE CAMPO // ARMAMENTO</p><h2>ARSENAL <em>DISPONÍVEL</em></h2></div><button id="arsenal-close" class="icon-btn">✕</button></div>
+      <div class="weapon-categories" id="weapon-categories"></div>
+      <div class="arsenal-foot"><span>15 PLATAFORMAS · CONFIGURAÇÃO DE CAMPO</span><button id="arsenal-deploy" class="primary-btn">ESCOLHER E INICIAR <span>↗</span></button></div>
+    </section>
+    <section id="pause-screen" class="screen hidden compact-screen"><p class="eyebrow">OPERAÇÃO SUSPENSA</p><h2>RECUPERE O <em>FOLEGO.</em></h2><p>O perímetro aguarda suas ordens.</p><button id="resume" class="primary-btn">RETOMAR OPERAÇÃO <span>↗</span></button><button id="quit" class="secondary-btn">ABANDONAR SETOR</button></section>
+    <section id="game-over" class="screen hidden compact-screen"><p class="eyebrow">SINAL PERDIDO // KIA</p><h2>A NOITE <em>VENCEU.</em></h2><p id="run-summary">Você resistiu até a onda 1.</p><button id="restart" class="primary-btn">TENTAR NOVAMENTE <span>↗</span></button><button id="back-menu" class="secondary-btn">VOLTAR AO MENU</button></section>
+    <div id="mobile-controls" class="mobile-controls hidden"><div id="joystick" class="joystick"><div class="joy-knob"></div></div><div class="mobile-actions"><button id="mobile-reload">R</button><button id="mobile-melee">⌁</button><button id="mobile-fire">FIRE</button><button id="mobile-sprint">RUN</button></div></div>
+    <div class="bottom-hint" id="bottom-hint"><span>WASD</span> MOVER <b>·</b> <span>CLICK</span> DISPARAR <b>·</b> <span>SPACE</span> CORPO A CORPO <b>·</b> <span>1–5</span> MELHORIAS</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
